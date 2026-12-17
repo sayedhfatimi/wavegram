@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Wrangler's local state (wrangler.jsonc)
+.wrangler/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
