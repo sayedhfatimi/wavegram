@@ -120,6 +120,18 @@ Decodes via ffmpeg, runs the complete pipeline through a real PNG, and writes
 `<name>.original.wav`, `<name>.wavegram.png`, and `<name>.reconstructed.wav` for an A/B
 comparison, printing the spectral-convergence error.
 
+## Deploying
+
+Wavegram is served from a static-assets Cloudflare Worker (`wrangler.jsonc`) at
+[wavegram.valeon.blog](https://wavegram.valeon.blog). A release deploys from its `v*` tag:
+pushing the tag runs `.github/workflows/deploy.yml`, which deploys only while the repository
+variable `AUTO_DEPLOY` is `true`; otherwise it deploys nothing and says so. Running that
+workflow by hand at a tag always deploys it. Either way, the deploy fails if `package.json`'s
+version isn't the tag's. A push to `main` deploys nothing. The deploy token is the
+`CLOUDFLARE_API_TOKEN` secret of the `cloudflare-production` environment. `preview.yml`, run by
+hand from `main`, uploads `main` to a `noindex` preview URL without touching the live site. The
+site loads no analytics: the app makes no network calls beyond loading itself.
+
 ## Project layout
 
 ```

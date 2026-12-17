@@ -11,3 +11,7 @@ This repo's folder there is **`projects/wavegram/`**.
 **Specs and implementation plans live in the vault, never in this repo.** This overrides any skill's default location (e.g. superpowers' `docs/superpowers/specs/`).
 
 Changes to this repo's own `CLAUDE.md` are committed and pushed normally, with no version bump or release.
+
+## Deploying
+
+A static-assets Cloudflare Worker (`wrangler.jsonc`) serves `dist/` at wavegram.valeon.blog. Production deploys from a `v*` tag through `.github/workflows/deploy.yml`, never from a push to `main`: a tag push deploys only while the repository variable `AUTO_DEPLOY` is `true`, and a manual run of the workflow at a tag always deploys. The deploy fails if `package.json`'s version isn't the tag's. Wavegram loads no analytics, Cloudflare's beacon included: it promises no server, no uploads and no network calls (README; the app says "No server, no uploads").
